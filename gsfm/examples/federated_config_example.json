@@ -1,0 +1,33 @@
+{
+  "sites": [
+    {
+      "site_id": "hospital_1",
+      "is_member": true,
+      "data_path": "./data/hospital_1"
+    },
+    {
+      "site_id": "hospital_2",
+      "is_member": true,
+      "data_path": "./data/hospital_2"
+    },
+    {
+      "site_id": "hospital_3",
+      "is_member": true,
+      "data_path": "./data/hospital_3"
+    }
+  ],
+  "defense": {
+    "enable_lora": true,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "batch_size": 2,
+    "learning_rate": 5e-5,
+    "max_steps_per_round": 4,
+    "dp_clip": 1.0
+  },
+  "base_model": "hyenadna-tiny-1k-seqlen",
+  "rounds": 10,
+  "clients_per_round": 3,
+  "device": "cuda",
+  "seed": 42
+}

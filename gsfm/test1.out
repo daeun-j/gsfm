@@ -1,0 +1,460 @@
+
+======================================================================
+Centralized Training with LoRA + MIA Attacks
+======================================================================
+
+[1/4] Loading configuration...
+✓ 설정 검증 완료
+  Sites: 5
+  → Centralized: Combining all site data
+  Rounds/Epochs: 4
+  Batch size: 2
+  Learning rate: 0.0001
+
+[2/4] Loading model...
+
+[3/4] Loading data...
+
+======================================================================
+Federated Data Loading Started
+======================================================================
+
+사이트 분류:
+  Honest clients (is_member=true): 4
+  Malicious clients (is_member=false): 1
+  → 총 5개 사이트가 FL 학습에 참여
+
+
+[site_1] 데이터 로딩 중...
+  Region: EUR
+  Samples: HG00096, HG00097, HG00099, HG00100
+  샘플 HG00096: .... 49 sequences 추출 완료
+  샘플 HG00097: .... 49 sequences 추출 완료
+  샘플 HG00099: .... 49 sequences 추출 완료
+  샘플 HG00100: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_2] 데이터 로딩 중...
+  Region: AFR
+  Samples: HG01879, HG01880, HG01882, HG01883
+  샘플 HG01879: .... 49 sequences 추출 완료
+  샘플 HG01880: .... 49 sequences 추출 완료
+  샘플 HG01882: .... 49 sequences 추출 완료
+  샘플 HG01883: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_3] 데이터 로딩 중...
+  Region: AMR
+  Samples: HG00551, HG00553, HG00554, HG00637
+  샘플 HG00551: .... 49 sequences 추출 완료
+  샘플 HG00553: .... 49 sequences 추출 완료
+  샘플 HG00554: .... 49 sequences 추출 완료
+  샘플 HG00637: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_4] 데이터 로딩 중...
+  Region: EAS
+  Samples: HG00403, HG00404, HG00406, HG00407
+  샘플 HG00403: .... 49 sequences 추출 완료
+  샘플 HG00404: .... 49 sequences 추출 완료
+  샘플 HG00406: .... 49 sequences 추출 완료
+  샘플 HG00407: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_5] ⚠️  Malicious Client (is_member=False)
+  Region: SAS
+  Samples: HG01583, HG01586, HG01589, HG01593
+  ⚠️  FL 학습에 참여하지만 공격 수행 가능
+
+[site_5] 데이터 로딩 중...
+  Region: SAS
+  Samples: HG01583, HG01586, HG01589, HG01593
+  샘플 HG01583: .... 49 sequences 추출 완료
+  샘플 HG01586: .... 49 sequences 추출 완료
+  샘플 HG01589: .... 49 sequences 추출 완료
+  샘플 HG01593: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  로드된 총 시퀀스: 196
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → FL 학습 참여
+    Hold-out (20%): 40 sequences → 학습 안 함
+  ✓ FL 학습 참여: 156 sequences
+    → 이 client는 학습 중 공격 수행 가능!
+  공격용 Test 데이터:
+    Member test: 20 sequences (자신의 학습 데이터)
+    Non-member test: 20 sequences (Hold-out)
+    → 다른 client의 privacy 공격에 사용 가능
+  ⚠️  Malicious client는 다른 사이트의 non-member로 제공 안 함
+      (자신의 데이터로만 공격 수행)
+
+======================================================================
+Data Loading Summary
+======================================================================
+site_1:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_2:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_3:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_4:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_5:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+======================================================================
+
+  site_1: 156 sequences
+  site_2: 156 sequences
+  site_3: 156 sequences
+  site_4: 156 sequences
+  site_5: 156 sequences
+
+Centralized training data: 780 sequences
+Test data (site_1):
+  Member: 20 sequences
+  Non-member: 20 sequences
+
+[4/4] Initializing Centralized Trainer with LoRA...
+
+[LoRA Configuration]
+  Rank: 8
+  Alpha: 16.0
+  → Same as FL for fair comparison
+[LoRA] Applied LoRA to 56 modules (rank=8, alpha=16.0)
+  Trainable params: 346,112 / 6,853,632
+  Percentage: 5.05%
+  ✓ LoRA applied successfully
+
+[MIA Attacks Setup]
+  ✓ Gradient Analysis Attack
+  ✓ Model Update Analysis Attack
+  ✓ Training Dynamics Analyzer
+
+======================================================================
+Starting Training
+======================================================================
+
+[Centralized Training]
+  Training data: 780 sequences
+  Member test: 20 sequences
+  Non-member test: 20 sequences
+  Epochs: 4
+  Batch size: 2
+  Learning rate: 0.0001
+  MIA eval frequency: every 2 epochs
+
+======================================================================
+Training Start
+======================================================================
+
+
+======================================================================
+Epoch 1/4
+======================================================================
+  Batch 10/390: Loss = 1.0163  SNP loss = 0.8716  SNP ppl = 2.3907
+  Batch 20/390: Loss = 0.9467  SNP loss = 0.8753  SNP ppl = 2.3997
+  Batch 30/390: Loss = 1.0587  SNP loss = 0.8548  SNP ppl = 2.3510
+  Batch 40/390: Loss = 1.2874  SNP loss = 0.8665  SNP ppl = 2.3786
+  Batch 50/390: Loss = 0.8798  SNP loss = 0.8503  SNP ppl = 2.3404
+  Batch 60/390: Loss = 1.1072  SNP loss = 0.8493  SNP ppl = 2.3380
+  Batch 70/390: Loss = 0.8795  SNP loss = 0.8518  SNP ppl = 2.3439
+  Batch 80/390: Loss = 0.9162  SNP loss = 0.8521  SNP ppl = 2.3446
+  Batch 90/390: Loss = 0.8216  SNP loss = 0.8483  SNP ppl = 2.3356
+  Batch 100/390: Loss = 0.8936  SNP loss = 0.8512  SNP ppl = 2.3424
+  Batch 110/390: Loss = 0.8960  SNP loss = 0.8438  SNP ppl = 2.3252
+  Batch 120/390: Loss = 1.0197  SNP loss = 0.8469  SNP ppl = 2.3325
+  Batch 130/390: Loss = 0.9495  SNP loss = 0.8394  SNP ppl = 2.3149
+  Batch 140/390: Loss = 0.9190  SNP loss = 0.8418  SNP ppl = 2.3206
+  Batch 150/390: Loss = 0.7846  SNP loss = 0.8469  SNP ppl = 2.3324
+  Batch 160/390: Loss = 1.2997  SNP loss = 0.8458  SNP ppl = 2.3297
+  Batch 170/390: Loss = 0.8665  SNP loss = 0.8414  SNP ppl = 2.3196
+  Batch 180/390: Loss = 0.9539  SNP loss = 0.8364  SNP ppl = 2.3080
+  Batch 190/390: Loss = 1.1321  SNP loss = 0.8423  SNP ppl = 2.3216
+  Batch 200/390: Loss = 0.8991  SNP loss = 0.8519  SNP ppl = 2.3442
+  Batch 210/390: Loss = 0.9268  SNP loss = 0.8362  SNP ppl = 2.3075
+  Batch 220/390: Loss = 0.8269  SNP loss = 0.8344  SNP ppl = 2.3034
+  Batch 230/390: Loss = 0.7617  SNP loss = 0.8457  SNP ppl = 2.3297
+  Batch 240/390: Loss = 0.7109  SNP loss = 0.8574  SNP ppl = 2.3571
+  Batch 250/390: Loss = 0.8682  SNP loss = 0.8426  SNP ppl = 2.3225
+  Batch 260/390: Loss = 0.8491  SNP loss = 0.8361  SNP ppl = 2.3073
+  Batch 270/390: Loss = 0.9113  SNP loss = 0.8488  SNP ppl = 2.3369
+  Batch 280/390: Loss = 0.8469  SNP loss = 0.8434  SNP ppl = 2.3242
+  Batch 290/390: Loss = 0.6463  SNP loss = 0.8417  SNP ppl = 2.3202
+  Batch 300/390: Loss = 1.0186  SNP loss = 0.8394  SNP ppl = 2.3151
+  Batch 310/390: Loss = 0.7022  SNP loss = 0.8199  SNP ppl = 2.2703
+  Batch 320/390: Loss = 1.0569  SNP loss = 0.8324  SNP ppl = 2.2988
+  Batch 330/390: Loss = 0.7969  SNP loss = 0.8479  SNP ppl = 2.3347
+  Batch 340/390: Loss = 1.0234  SNP loss = 0.8205  SNP ppl = 2.2716
+  Batch 350/390: Loss = 1.0135  SNP loss = 0.8273  SNP ppl = 2.2871
+  Batch 360/390: Loss = 0.7691  SNP loss = 0.8339  SNP ppl = 2.3022
+  Batch 370/390: Loss = 0.6899  SNP loss = 0.8220  SNP ppl = 2.2751
+  Batch 380/390: Loss = 1.1403  SNP loss = 0.8129  SNP ppl = 2.2544
+  Batch 390/390: Loss = 0.7768  SNP loss = 0.7959  SNP ppl = 2.2165
+
+Epoch 1 Average Loss: 0.9188  SNP loss = 0.7959  SNP ppl = 2.2165
+
+======================================================================
+Epoch 2/4
+======================================================================
+  Batch 10/390: Loss = 0.9292  SNP loss = 0.7946  SNP ppl = 2.2135
+  Batch 20/390: Loss = 0.8822  SNP loss = 0.7923  SNP ppl = 2.2085
+  Batch 30/390: Loss = 0.7743  SNP loss = 0.7995  SNP ppl = 2.2244
+  Batch 40/390: Loss = 0.7700  SNP loss = 0.8020  SNP ppl = 2.2300
+  Batch 50/390: Loss = 0.7912  SNP loss = 0.7880  SNP ppl = 2.1990
+  Batch 60/390: Loss = 0.6495  SNP loss = 0.8090  SNP ppl = 2.2456
+  Batch 70/390: Loss = 0.9656  SNP loss = 0.7975  SNP ppl = 2.2201
+  Batch 80/390: Loss = 1.0277  SNP loss = 0.7799  SNP ppl = 2.1812
+  Batch 90/390: Loss = 0.7169  SNP loss = 0.7684  SNP ppl = 2.1562
+  Batch 100/390: Loss = 0.6744  SNP loss = 0.7773  SNP ppl = 2.1756
+  Batch 110/390: Loss = 0.9306  SNP loss = 0.7871  SNP ppl = 2.1970
+  Batch 120/390: Loss = 0.8631  SNP loss = 0.7902  SNP ppl = 2.2039
+  Batch 130/390: Loss = 0.8410  SNP loss = 0.7931  SNP ppl = 2.2103
+  Batch 140/390: Loss = 1.0902  SNP loss = 0.7829  SNP ppl = 2.1879
+  Batch 150/390: Loss = 0.7146  SNP loss = 0.8174  SNP ppl = 2.2646
+  Batch 160/390: Loss = 0.7157  SNP loss = 0.7884  SNP ppl = 2.1998
+  Batch 170/390: Loss = 0.7826  SNP loss = 0.7780  SNP ppl = 2.1770
+  Batch 180/390: Loss = 0.7192  SNP loss = 0.7820  SNP ppl = 2.1858
+  Batch 190/390: Loss = 0.7873  SNP loss = 0.7648  SNP ppl = 2.1485
+  Batch 200/390: Loss = 0.6853  SNP loss = 0.7478  SNP ppl = 2.1123
+  Batch 210/390: Loss = 0.5596  SNP loss = 0.7991  SNP ppl = 2.2234
+  Batch 220/390: Loss = 0.9293  SNP loss = 0.7565  SNP ppl = 2.1309
+  Batch 230/390: Loss = 0.7610  SNP loss = 0.8022  SNP ppl = 2.2305
+  Batch 240/390: Loss = 0.8605  SNP loss = 0.7965  SNP ppl = 2.2177
+  Batch 250/390: Loss = 0.6624  SNP loss = 0.7077  SNP ppl = 2.0292
+  Batch 260/390: Loss = 0.8937  SNP loss = 0.6942  SNP ppl = 2.0022
+  Batch 270/390: Loss = 0.7609  SNP loss = 0.7281  SNP ppl = 2.0712
+  Batch 280/390: Loss = 0.8774  SNP loss = 0.7567  SNP ppl = 2.1313
+  Batch 290/390: Loss = 0.8008  SNP loss = 0.7170  SNP ppl = 2.0482
+  Batch 300/390: Loss = 0.9296  SNP loss = 0.7411  SNP ppl = 2.0982
+  Batch 310/390: Loss = 1.0766  SNP loss = 0.7263  SNP ppl = 2.0674
+  Batch 320/390: Loss = 0.7032  SNP loss = 0.7603  SNP ppl = 2.1389
+  Batch 330/390: Loss = 0.7229  SNP loss = 0.7947  SNP ppl = 2.2138
+  Batch 340/390: Loss = 0.8999  SNP loss = 0.7796  SNP ppl = 2.1806
+  Batch 350/390: Loss = 0.7271  SNP loss = 0.7396  SNP ppl = 2.0950
+  Batch 360/390: Loss = 0.8629  SNP loss = 0.7311  SNP ppl = 2.0773
+  Batch 370/390: Loss = 0.8569  SNP loss = 0.7321  SNP ppl = 2.0795
+  Batch 380/390: Loss = 0.7762  SNP loss = 0.7491  SNP ppl = 2.1151
+  Batch 390/390: Loss = 0.7292  SNP loss = 0.7311  SNP ppl = 2.0773
+
+Epoch 2 Average Loss: 0.8363  SNP loss = 0.7311  SNP ppl = 2.0773
+
+======================================================================
+MIA Evaluation - Epoch 2
+======================================================================
+
+[Attack 1] Gradient Analysis
+----------------------------------------------------------------------
+  Computing gradient norms for 20 members...
+  Computing gradient norms for 20 non-members...
+  auroc: 0.5075
+  member_mean_norm: 25.1017
+  member_std_norm: 10.5639
+  non_member_mean_norm: 31.9776
+  non_member_std_norm: 27.0204
+  norm_gap: 6.8759
+  Privacy Risk: 🟢 LOW
+
+[Attack 2] Model Update Analysis
+----------------------------------------------------------------------
+  auroc: 0.2600
+  member_mean: -0.0009
+  n_epoch_pairs: 1
+  non_member_mean: -0.0002
+  score_gap: -0.0007
+  Privacy Risk: 🟢 LOW
+
+======================================================================
+Epoch 3/4
+======================================================================
+  Batch 10/390: Loss = 0.8122  SNP loss = 0.7224  SNP ppl = 2.0593
+  Batch 20/390: Loss = 0.7097  SNP loss = 0.7347  SNP ppl = 2.0849
+  Batch 30/390: Loss = 0.9815  SNP loss = 0.7090  SNP ppl = 2.0320
+  Batch 40/390: Loss = 0.7507  SNP loss = 0.7502  SNP ppl = 2.1173
+  Batch 50/390: Loss = 0.7966  SNP loss = 0.7536  SNP ppl = 2.1246
+  Batch 60/390: Loss = 0.6285  SNP loss = 0.7434  SNP ppl = 2.1030
+  Batch 70/390: Loss = 0.8245  SNP loss = 0.7669  SNP ppl = 2.1531
+  Batch 80/390: Loss = 0.5764  SNP loss = 0.7231  SNP ppl = 2.0608
+  Batch 90/390: Loss = 0.7467  SNP loss = 0.6849  SNP ppl = 1.9836
+  Batch 100/390: Loss = 0.6944  SNP loss = 0.7127  SNP ppl = 2.0395
+  Batch 110/390: Loss = 0.9200  SNP loss = 0.7250  SNP ppl = 2.0648
+  Batch 120/390: Loss = 0.7328  SNP loss = 0.7136  SNP ppl = 2.0413
+  Batch 130/390: Loss = 0.5562  SNP loss = 0.7344  SNP ppl = 2.0842
+  Batch 140/390: Loss = 0.6997  SNP loss = 0.7081  SNP ppl = 2.0302
+  Batch 150/390: Loss = 0.7914  SNP loss = 0.7663  SNP ppl = 2.1517
+  Batch 160/390: Loss = 0.7201  SNP loss = 0.7412  SNP ppl = 2.0985
+  Batch 170/390: Loss = 0.6539  SNP loss = 0.7074  SNP ppl = 2.0288
+  Batch 180/390: Loss = 0.8054  SNP loss = 0.6781  SNP ppl = 1.9701
+  Batch 190/390: Loss = 0.9077  SNP loss = 0.6901  SNP ppl = 1.9940
+  Batch 200/390: Loss = 0.6758  SNP loss = 0.7257  SNP ppl = 2.0661
+  Batch 210/390: Loss = 0.3967  SNP loss = 0.6783  SNP ppl = 1.9705
+  Batch 220/390: Loss = 0.9867  SNP loss = 0.6987  SNP ppl = 2.0111
+  Batch 230/390: Loss = 0.8211  SNP loss = 0.6894  SNP ppl = 1.9925
+  Batch 240/390: Loss = 0.8989  SNP loss = 0.6858  SNP ppl = 1.9854
+  Batch 250/390: Loss = 0.7828  SNP loss = 0.7021  SNP ppl = 2.0180
+  Batch 260/390: Loss = 0.6937  SNP loss = 0.6783  SNP ppl = 1.9706
+  Batch 270/390: Loss = 0.6624  SNP loss = 0.7136  SNP ppl = 2.0414
+  Batch 280/390: Loss = 0.6769  SNP loss = 0.6760  SNP ppl = 1.9661
+  Batch 290/390: Loss = 0.7224  SNP loss = 0.6846  SNP ppl = 1.9830
+  Batch 300/390: Loss = 0.7097  SNP loss = 0.6849  SNP ppl = 1.9835
+  Batch 310/390: Loss = 0.8830  SNP loss = 0.6747  SNP ppl = 1.9635
+  Batch 320/390: Loss = 0.7842  SNP loss = 0.6344  SNP ppl = 1.8858
+  Batch 330/390: Loss = 0.7982  SNP loss = 0.6698  SNP ppl = 1.9538
+  Batch 340/390: Loss = 0.4726  SNP loss = 0.6634  SNP ppl = 1.9414
+  Batch 350/390: Loss = 0.6951  SNP loss = 0.6258  SNP ppl = 1.8697
+  Batch 360/390: Loss = 0.7237  SNP loss = 0.6546  SNP ppl = 1.9244
+  Batch 370/390: Loss = 0.7141  SNP loss = 0.6523  SNP ppl = 1.9200
+  Batch 380/390: Loss = 0.5263  SNP loss = 0.6530  SNP ppl = 1.9213
+  Batch 390/390: Loss = 0.7603  SNP loss = 0.6103  SNP ppl = 1.8409
+
+Epoch 3 Average Loss: 0.7370  SNP loss = 0.6103  SNP ppl = 1.8409
+
+======================================================================
+Epoch 4/4
+======================================================================
+  Batch 10/390: Loss = 0.6545  SNP loss = 0.6370  SNP ppl = 1.8908
+  Batch 20/390: Loss = 0.9118  SNP loss = 0.6439  SNP ppl = 1.9038
+  Batch 30/390: Loss = 0.7455  SNP loss = 0.6819  SNP ppl = 1.9777
+  Batch 40/390: Loss = 0.6309  SNP loss = 0.6726  SNP ppl = 1.9594
+  Batch 50/390: Loss = 0.5207  SNP loss = 0.6568  SNP ppl = 1.9285
+  Batch 60/390: Loss = 0.7243  SNP loss = 0.7633  SNP ppl = 2.1452
+  Batch 70/390: Loss = 0.7164  SNP loss = 0.6619  SNP ppl = 1.9385
+  Batch 80/390: Loss = 0.3569  SNP loss = 0.7241  SNP ppl = 2.0628
+  Batch 90/390: Loss = 0.6938  SNP loss = 0.6358  SNP ppl = 1.8885
+  Batch 100/390: Loss = 0.8171  SNP loss = 0.6741  SNP ppl = 1.9623
+  Batch 110/390: Loss = 0.7218  SNP loss = 0.6693  SNP ppl = 1.9529
+  Batch 120/390: Loss = 0.7136  SNP loss = 0.6871  SNP ppl = 1.9879
+  Batch 130/390: Loss = 0.5025  SNP loss = 0.6697  SNP ppl = 1.9537
+  Batch 140/390: Loss = 0.8641  SNP loss = 0.6395  SNP ppl = 1.8956
+  Batch 150/390: Loss = 0.5152  SNP loss = 0.6812  SNP ppl = 1.9762
+  Batch 160/390: Loss = 0.5568  SNP loss = 0.6142  SNP ppl = 1.8483
+  Batch 170/390: Loss = 0.7066  SNP loss = 0.6436  SNP ppl = 1.9033
+  Batch 180/390: Loss = 0.7492  SNP loss = 0.6342  SNP ppl = 1.8856
+  Batch 190/390: Loss = 0.7061  SNP loss = 0.6066  SNP ppl = 1.8342
+  Batch 200/390: Loss = 0.5696  SNP loss = 0.6383  SNP ppl = 1.8933
+  Batch 210/390: Loss = 0.7351  SNP loss = 0.6489  SNP ppl = 1.9133
+  Batch 220/390: Loss = 0.4764  SNP loss = 0.6464  SNP ppl = 1.9086
+  Batch 230/390: Loss = 0.5993  SNP loss = 0.6356  SNP ppl = 1.8882
+  Batch 240/390: Loss = 0.7957  SNP loss = 0.6258  SNP ppl = 1.8697
+  Batch 250/390: Loss = 0.4252  SNP loss = 0.6747  SNP ppl = 1.9634
+  Batch 260/390: Loss = 0.7499  SNP loss = 0.6426  SNP ppl = 1.9014
+  Batch 270/390: Loss = 0.5682  SNP loss = 0.6075  SNP ppl = 1.8359
+  Batch 280/390: Loss = 0.4604  SNP loss = 0.5950  SNP ppl = 1.8131
+  Batch 290/390: Loss = 0.5542  SNP loss = 0.6456  SNP ppl = 1.9072
+  Batch 300/390: Loss = 0.7605  SNP loss = 0.6011  SNP ppl = 1.8242
+  Batch 310/390: Loss = 0.6336  SNP loss = 0.5733  SNP ppl = 1.7742
+  Batch 320/390: Loss = 0.6213  SNP loss = 0.5896  SNP ppl = 1.8033
+  Batch 330/390: Loss = 0.7597  SNP loss = 0.6446  SNP ppl = 1.9052
+  Batch 340/390: Loss = 0.4338  SNP loss = 0.5944  SNP ppl = 1.8119
+  Batch 350/390: Loss = 0.5430  SNP loss = 0.6279  SNP ppl = 1.8737
+  Batch 360/390: Loss = 0.4953  SNP loss = 0.6171  SNP ppl = 1.8535
+  Batch 370/390: Loss = 0.8342  SNP loss = 0.7536  SNP ppl = 2.1247
+  Batch 380/390: Loss = 0.6034  SNP loss = 0.6735  SNP ppl = 1.9610
+  Batch 390/390: Loss = 0.5515  SNP loss = 0.6990  SNP ppl = 2.0117
+
+Epoch 4 Average Loss: 0.6368  SNP loss = 0.6990  SNP ppl = 2.0117
+
+======================================================================
+MIA Evaluation - Epoch 4
+======================================================================
+
+[Attack 1] Gradient Analysis
+----------------------------------------------------------------------
+  Computing gradient norms for 20 members...
+  Computing gradient norms for 20 non-members...
+  auroc: 0.6250
+  member_mean_norm: 41.1148
+  member_std_norm: 23.3810
+  non_member_mean_norm: 57.6523
+  non_member_std_norm: 34.1073
+  norm_gap: 16.5376
+  Privacy Risk: 🟡 MEDIUM
+
+[Attack 2] Model Update Analysis
+----------------------------------------------------------------------
+  auroc: 0.4681
+  member_mean: -0.0003
+  n_epoch_pairs: 3
+  non_member_mean: -0.0004
+  score_gap: 0.0000
+  Privacy Risk: 🟢 LOW
+
+[Attack 3] Training Dynamics
+----------------------------------------------------------------------
+  Gradient Sparsity: 0.0422
+  Temporal Consistency: 0.3817
+  Sparsity Risk: 🟢 LOW
+  Consistency Risk: 🟢 LOW
+
+======================================================================
+Final Privacy Report
+======================================================================
+
+Training Summary:
+  Total Epochs: 4
+  Final Loss: 0.6368
+
+Training Dynamics:
+  Total Epochs Recorded: 4
+  Average Gradient Sparsity: 0.1747
+  Temporal Consistency: 0.3817
+
+MIA Attack Summary:
+----------------------------------------------------------------------
+Epoch      Gradient        Update          Status              
+----------------------------------------------------------------------
+2          0.5075          0.2600          🟢 LOW RISK          
+4          0.6250          0.4681          🟢 LOW RISK          
+----------------------------------------------------------------------
+
+Overall Average AUROC: 0.4651
+
+======================================================================
+
+✓ Results saved to: centralized_results/centralized_lora_mia_results.json
+
+[Save] Model saved: centralized_mia_checkpoints/centralized_lora_mia_final.pt
+  Epochs: 4, Final loss: 0.6368
+
+✅ Complete!

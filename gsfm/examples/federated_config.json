@@ -1,0 +1,163 @@
+{
+  "_comment": "Federated Learning 설정 파일 - Aim 3a, 3b 구현용. 각 site = 클라이언트(병원/기관), samples = 해당 클라이언트 소속 개인 (1000 Genomes ID). 지역별 분할: site_1(유럽), site_2(아프리카), site_3(아메리카). 주의: 샘플 ID는 실제 VCF 파일에 존재하는지 확인 필요",
+  "base_model": "hyenadna",
+  "device": "cuda",
+  "rounds": 4,
+  "clients_per_round": 5,
+  "evaluation_interval": 1,
+  "num_test_sequences": 50,
+  "weighting": "uniform",
+  "seed": 42,
+  "output_root": "./outputs",
+  "vcf_path": "../gfm/src/data/ALL.chr1.phase3_shapeit2_mvncall_integrated_v5b.20130502.genotypes.vcf.gz",
+  "ref_path": "../gfm/src/data/Homo_sapiens.GRCh38.dna.chromosome.1.fa",
+  "seq_start": 10000000,
+  "seq_end": 10250000,
+  "sites": [
+    {
+      "site_id": "site_1",
+      "region": "EUR",
+      "is_member": true,
+      "dataset_type": "vcf",
+      "chromosomes": ["1"],
+      "seq_length": 10000,
+      "stride": 5000,
+      "sequences_per_round": 100,
+      "samples": ["HG00096", "HG00097", "HG00099", "HG00100"],
+      "allow_neighbors": true
+    },
+    {
+      "site_id": "site_2",
+      "region": "AFR",
+      "is_member": true,
+      "dataset_type": "vcf",
+      "chromosomes": ["1"],
+      "seq_length": 10000,
+      "stride": 5000,
+      "sequences_per_round": 100,
+      "samples": ["HG01879", "HG01880", "HG01882", "HG01883"],
+      "allow_neighbors": true
+    },
+    {
+      "site_id": "site_3",
+      "region": "AMR",
+      "dataset_type": "vcf",
+      "is_member": true,
+      "chromosomes": ["1"],
+      "seq_length": 10000,
+      "stride": 5000,
+      "sequences_per_round": 100,
+      "samples": ["HG00551", "HG00553", "HG00554", "HG00637"],
+      "allow_neighbors": true
+    },
+    {
+      "site_id": "site_4",
+      "region": "EAS",
+      "is_member": true ,
+      "dataset_type": "vcf",
+      "chromosomes": ["1"],
+      "seq_length": 10000,
+      "stride": 5000,
+      "sequences_per_round": 100,
+      "samples": ["HG00403", "HG00404", "HG00406", "HG00407"],
+      "allow_neighbors": true
+    },
+    {
+      "site_id": "site_5",
+      "region": "SAS", 
+      "is_member": false ,
+      "dataset_type": "vcf",
+      "chromosomes": ["1"],
+      "seq_length": 10000,
+      "stride": 5000,
+      "sequences_per_round": 100,
+      "samples": ["HG01583", "HG01586", "HG01589", "HG01593"],
+      "allow_neighbors": true
+    }
+  ],
+  "defense": {
+    "batch_size": 2,
+    "lora_target_modules": ["linear", "in_proj", "out_proj"],
+    "enable_lora": true,
+    "lora_rank": 8,
+    "lora_alpha": 16.0,
+    "lora_dropout": 0.0,
+    "learning_rate": 1e-4,
+    "max_steps_per_round": 4,
+    "dp_clip": 1.0,
+    "_comment": "LoRA is enabled by default in fl_gfm_lora version"
+  },
+  "wandb": {
+    "enabled": true,
+    "project": "fl-gfm-aim3a",
+    "name": "fl-gfm-experiment-1",
+    "entity": null,
+    "mode": "online",
+    "group": "aim3a-demo",
+    "tags": ["aim3a", "aim3b"],
+    "log_every_steps": 1
+  },
+  "use_sweep": false,
+  "sweep_config": {
+    "method": "bayes",
+    "metric": {
+      "name": "mia_auroc",
+      "goal": "minimize"
+    },
+    "parameters": {
+      "defense_type": {
+        "values": [
+          "standard_dp",
+          "layer_aware_dp",
+          "adversarial_training",
+          "nbafl",
+          "batch_clip",
+          "dp_fedavg",
+          "krum",
+          "multi_krum"
+        ]
+      },
+      "epsilon": {
+        "distribution": "log_uniform_values",
+        "min": 0.5,
+        "max": 10.0
+      },
+      "delta": {
+        "distribution": "log_uniform_values",
+        "min": 1e-6,
+        "max": 1e-4
+      },
+      "adversarial_weight": {
+        "distribution": "uniform",
+        "min": 0.1,
+        "max": 1.0
+      },
+      "similarity_threshold": {
+        "distribution": "uniform",
+        "min": 0.1,
+        "max": 0.5
+      },
+      "nbafl_noise_scale": {
+        "distribution": "uniform",
+        "min": 0.1,
+        "max": 1.0
+      },
+      "batch_clip_norm": {
+        "distribution": "uniform",
+        "min": 0.5,
+        "max": 2.0
+      },
+      "dp_fedavg_noise_scale": {
+        "distribution": "uniform",
+        "min": 0.1,
+        "max": 1.0
+      },
+      "krum_num_byzantine": {
+        "values": [0, 1, 2]
+      },
+      "multi_krum_k": {
+        "values": [2, 3, 4, 5]
+      }
+    }
+  }
+}

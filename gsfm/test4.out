@@ -1,0 +1,47 @@
+
+======================================================================
+Compare: Malicious Observer + FL-Specific MIA vs Baseline Defenses
+(매 라운드 클라이언트/서버 모델 저장 포함)
+======================================================================
+
+Using config: examples/federated_config.json
+
+
+======================================================================
+Defense: NONE
+======================================================================
+
+[Defense: NONE] Loading...
+✓ 설정 검증 완료
+Traceback (most recent call last):
+  File "/root/gsfm/scripts/run_fl_stadard_dp.py", line 416, in <module>
+    compare_all_defenses()
+  File "/root/gsfm/scripts/run_fl_stadard_dp.py", line 330, in compare_all_defenses
+    out = run_one_defense_malicious(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/gsfm/scripts/run_fl_stadard_dp.py", line 98, in run_one_defense_malicious
+    model, tokenizer = load_gfm_to_device(config.base_model, config.device)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/gsfm/core/preprocess.py", line 110, in load_gfm_to_device
+    return model.to(device), tokenizer
+           ^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/py311/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4343, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/py311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1371, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/py311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/opt/conda/envs/py311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  File "/opt/conda/envs/py311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 930, in _apply
+    module._apply(fn)
+  [Previous line repeated 4 more times]
+  File "/opt/conda/envs/py311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1022, in _apply
+    self._buffers[key] = fn(buf)
+                         ^^^^^^^
+  File "/opt/conda/envs/py311/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1357, in convert
+    return t.to(
+           ^^^^^
+KeyboardInterrupt

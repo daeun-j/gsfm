@@ -1,0 +1,7 @@
+============================================================
+Running: server_round_10
+Checkpoint: ./hyenadna-medium/fl_mal_defenses_checkpoints/none/server/round_10.pt
+============================================================
+✅ Done: outputs/downstream_sweep/server_round_10.json
+
+All runs completed. Outputs in: outputs/downstream_sweep

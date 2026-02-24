@@ -1,0 +1,263 @@
+
+======================================================================
+Compare: Malicious Observer + FL-Specific MIA vs Aim 3b Defenses
+(Adversarial Training Against MIA 포함)
+(매 라운드 클라이언트/서버 모델 저장 포함)
+======================================================================
+
+Using config: examples/federated_config.json
+
+
+======================================================================
+Configuration: NONE_LOCAL
+======================================================================
+
+[Config: none_local] Loading...
+✓ 설정 검증 완료
+[LoRA] Applied LoRA to 56 modules (rank=8, alpha=16.0)
+
+======================================================================
+Federated Data Loading Started
+======================================================================
+
+사이트 분류:
+  Honest clients (is_member=true): 4
+  Malicious clients (is_member=false): 1
+  → 총 5개 사이트가 FL 학습에 참여
+
+
+[site_1] 데이터 로딩 중...
+  Region: EUR
+  Samples: HG00096, HG00097, HG00099, HG00100
+  샘플 HG00096: .... 49 sequences 추출 완료
+  샘플 HG00097: .... 49 sequences 추출 완료
+  샘플 HG00099: .... 49 sequences 추출 완료
+  샘플 HG00100: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_2] 데이터 로딩 중...
+  Region: AFR
+  Samples: HG01879, HG01880, HG01882, HG01883
+  샘플 HG01879: .... 49 sequences 추출 완료
+  샘플 HG01880: .... 49 sequences 추출 완료
+  샘플 HG01882: .... 49 sequences 추출 완료
+  샘플 HG01883: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_3] 데이터 로딩 중...
+  Region: AMR
+  Samples: HG00551, HG00553, HG00554, HG00637
+  샘플 HG00551: .... 49 sequences 추출 완료
+  샘플 HG00553: .... 49 sequences 추출 완료
+  샘플 HG00554: .... 49 sequences 추출 완료
+  샘플 HG00637: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_4] 데이터 로딩 중...
+  Region: EAS
+  Samples: HG00403, HG00404, HG00406, HG00407
+  샘플 HG00403: .... 49 sequences 추출 완료
+  샘플 HG00404: .... 49 sequences 추출 완료
+  샘플 HG00406: .... 49 sequences 추출 완료
+  샘플 HG00407: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_5] ⚠️  Malicious Client (is_member=False)
+  Region: SAS
+  Samples: HG01583, HG01586, HG01589, HG01593
+  ⚠️  FL 학습에 참여하지만 공격 수행 가능
+
+[site_5] 데이터 로딩 중...
+  Region: SAS
+  Samples: HG01583, HG01586, HG01589, HG01593
+  샘플 HG01583: .... 49 sequences 추출 완료
+  샘플 HG01586: .... 49 sequences 추출 완료
+  샘플 HG01589: .... 49 sequences 추출 완료
+  샘플 HG01593: ..../opt/conda/envs/py311/lib/python3.11/site-packages/numpy/_core/fromnumeric.py:3860: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/opt/conda/envs/py311/lib/python3.11/site-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+ 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  로드된 총 시퀀스: 196
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → FL 학습 참여
+    Hold-out (20%): 40 sequences → 학습 안 함
+  ✓ FL 학습 참여: 156 sequences
+    → 이 client는 학습 중 공격 수행 가능!
+  공격용 Test 데이터:
+    Member test: 20 sequences (자신의 학습 데이터)
+    Non-member test: 20 sequences (Hold-out)
+    → 다른 client의 privacy 공격에 사용 가능
+  ⚠️  Malicious client는 다른 사이트의 non-member로 제공 안 함
+      (자신의 데이터로만 공격 수행)
+
+======================================================================
+Data Loading Summary
+======================================================================
+site_1:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_2:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_3:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_4:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_5:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+======================================================================
+
+  [Malicious Observer] Enabled for client: site_5
+
+  Round 1/4
+    Loss: 0.9495  [Saved] round_1.pt
+    [Gradient Alignment] Round 1  (clients: site_1, site_2, site_3, site_4, site_5)
+      auroc: 0.3835
+      member_mean: -0.0022
+      member_std: 0.0019
+      non_member_mean: -0.0015
+      non_member_std: 0.0014
+      score_gap: -0.0007
+    [Global Model Difference] Round 1  (test client: site_5)
+      auroc: 0.5000
+      member_mean: nan
+      n_round_pairs: 0
+      non_member_mean: nan
+      score_gap: nan
+
+  Round 2/4
+    Loss: 0.9401  [Saved] round_2.pt
+    [Malicious Observer] Round 2  (targets: site_1, site_2, site_3, site_4)
+      attack_success_rate: 0.7500
+      auroc: 0.7794
+      loss_gap: 0.1462
+      member_mean_loss: 0.8448
+      non_member_mean_loss: 0.9910
+      tpr_at_1pct_fpr: 0.0500
+      tpr_at_5pct_fpr: 0.4250
+    [Gradient Alignment] Round 2  (clients: site_1, site_2, site_3, site_4, site_5)
+      auroc: 0.4325
+      member_mean: -0.0028
+      member_std: 0.0024
+      non_member_mean: -0.0024
+      non_member_std: 0.0025
+      score_gap: -0.0004
+    [Global Model Difference] Round 2  (test client: site_5)
+      auroc: 0.3650
+      member_mean: -0.0028
+      n_round_pairs: 1
+      non_member_mean: -0.0020
+      score_gap: -0.0009
+
+  Round 3/4
+    Loss: 0.9306  [Saved] round_3.pt
+    [Gradient Alignment] Round 3  (clients: site_1, site_2, site_3, site_4, site_5)
+      auroc: 0.4020
+      member_mean: -0.0029
+      member_std: 0.0028
+      non_member_mean: -0.0022
+      non_member_std: 0.0026
+      score_gap: -0.0007
+    [Global Model Difference] Round 3  (test client: site_5)
+      auroc: 0.3638
+      member_mean: -0.0028
+      n_round_pairs: 2
+      non_member_mean: -0.0021
+      score_gap: -0.0007
+
+  Round 4/4
+    Loss: 0.9220  [Saved] round_4.pt
+    [Malicious Observer] Round 4  (targets: site_1, site_2, site_3, site_4)
+      attack_success_rate: 0.7500
+      auroc: 0.7800
+      loss_gap: 0.1470
+      member_mean_loss: 0.8261
+      non_member_mean_loss: 0.9731
+      tpr_at_1pct_fpr: 0.0500
+      tpr_at_5pct_fpr: 0.4500
+    [Gradient Alignment] Round 4  (clients: site_1, site_2, site_3, site_4, site_5)
+      auroc: 0.6350
+      member_mean: -0.0008
+      member_std: 0.0009
+      non_member_mean: -0.0028
+      non_member_std: 0.0040
+      score_gap: 0.0019
+    [Global Model Difference] Round 4  (test client: site_5)
+      auroc: 0.5000
+      member_mean: -0.0013
+      n_round_pairs: 3
+      non_member_mean: -0.0019
+      score_gap: 0.0006
+
+✓ NONE_LOCAL Complete: AUROC=0.4828
+
+======================================================================
+Comparison: Malicious Observer + FL-Specific MIA vs Aim 3b Defenses
+======================================================================
+
+Configuration             AUROC        Privacy (ε)     Status              
+------------------------------------------------------------------------
+NONE_LOCAL                0.4828       N/A             🟢 LOW RISK          
+------------------------------------------------------------------------
+
+🏆 Best Configuration: NONE_LOCAL
+   AUROC: 0.4828
+   Privacy: ε=inf, δ=0.00e+00
+
+======================================================================
+Communication & Computation
+======================================================================
+Configuration             Upload (MB)    Download (MB)    Total (s)    Sec/Round   
+------------------------------------------------------------------------
+NONE_LOCAL                26.4062        522.8906         146.46       36.62       
+------------------------------------------------------------------------
+
+✅ Results saved to: aim3b_comparison/compare_mal_client_aim3b_with_adversarial.json
+✅ Checkpoints saved under: fl_mal_aim3b_checkpoints/
+
+======================================================================
+
+✅ Done.

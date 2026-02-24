@@ -1,0 +1,635 @@
+
+======================================================================
+Compare: Malicious Observer + FL-Specific MIA vs Aim 3b Defenses
+(Adversarial Training Against MIA 포함)
+(매 라운드 클라이언트/서버 모델 저장 포함)
+======================================================================
+
+Using config: examples/federated_config.json
+
+
+======================================================================
+Configuration: NONE_LOCAL
+======================================================================
+
+[Config: none_local] Loading...
+✓ 설정 검증 완료
+[LoRA] Applied LoRA to 56 modules (rank=8, alpha=16.0)
+
+======================================================================
+Federated Data Loading Started
+======================================================================
+
+사이트 분류:
+  Honest clients (is_member=true): 4
+  Malicious clients (is_member=false): 1
+  → 총 5개 사이트가 FL 학습에 참여
+
+
+[site_1] 데이터 로딩 중...
+  Region: EUR
+  Samples: HG00096, HG00097, HG00099, HG00100
+  샘플 HG00096: .... 49 sequences 추출 완료
+  샘플 HG00097: .... 49 sequences 추출 완료
+  샘플 HG00099: .... 49 sequences 추출 완료
+  샘플 HG00100: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_2] 데이터 로딩 중...
+  Region: AFR
+  Samples: HG01879, HG01880, HG01882, HG01883
+  샘플 HG01879: .... 49 sequences 추출 완료
+  샘플 HG01880: .... 49 sequences 추출 완료
+  샘플 HG01882: .... 49 sequences 추출 완료
+  샘플 HG01883: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_3] 데이터 로딩 중...
+  Region: AMR
+  Samples: HG00551, HG00553, HG00554, HG00637
+  샘플 HG00551: .... 49 sequences 추출 완료
+  샘플 HG00553: .... 49 sequences 추출 완료
+  샘플 HG00554: .... 49 sequences 추출 완료
+  샘플 HG00637: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_4] 데이터 로딩 중...
+  Region: EAS
+  Samples: HG00403, HG00404, HG00406, HG00407
+  샘플 HG00403: .... 49 sequences 추출 완료
+  샘플 HG00404: .... 49 sequences 추출 완료
+  샘플 HG00406: .... 49 sequences 추출 완료
+  샘플 HG00407: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_5] ⚠️  Malicious Client (is_member=False)
+  Region: SAS
+  Samples: HG01583, HG01586, HG01589, HG01593
+  ⚠️  FL 학습에 참여하지만 공격 수행 가능
+
+[site_5] 데이터 로딩 중...
+  Region: SAS
+  Samples: HG01583, HG01586, HG01589, HG01593
+  샘플 HG01583: .... 49 sequences 추출 완료
+  샘플 HG01586: .... 49 sequences 추출 완료
+  샘플 HG01589: .... 49 sequences 추출 완료
+  샘플 HG01593: ..../opt/conda/envs/py311/lib/python3.11/site-packages/numpy/_core/fromnumeric.py:3860: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/opt/conda/envs/py311/lib/python3.11/site-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+ 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  로드된 총 시퀀스: 196
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → FL 학습 참여
+    Hold-out (20%): 40 sequences → 학습 안 함
+  ✓ FL 학습 참여: 156 sequences
+    → 이 client는 학습 중 공격 수행 가능!
+  공격용 Test 데이터:
+    Member test: 20 sequences (자신의 학습 데이터)
+    Non-member test: 20 sequences (Hold-out)
+    → 다른 client의 privacy 공격에 사용 가능
+  ⚠️  Malicious client는 다른 사이트의 non-member로 제공 안 함
+      (자신의 데이터로만 공격 수행)
+
+======================================================================
+Data Loading Summary
+======================================================================
+site_1:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_2:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_3:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_4:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_5:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+======================================================================
+
+  [Malicious Observer] Enabled for client: site_5
+
+  Round 1/4
+    Loss: 0.9495  [Saved] round_1.pt
+Gradient Alignment  Results:
+    AUROC: 0.3875
+    Member loss: -0.0023
+    Non-member loss: -0.0019
+    score gap: -0.0004
+Gradient Alignment  Results:
+    AUROC: 0.3575
+    Member loss: -0.0023
+    Non-member loss: -0.0014
+    score gap: -0.0009
+Gradient Alignment  Results:
+    AUROC: 0.3925
+    Member loss: -0.0022
+    Non-member loss: -0.0012
+    score gap: -0.0010
+Gradient Alignment  Results:
+    AUROC: 0.4450
+    Member loss: -0.0021
+    Non-member loss: -0.0016
+    score gap: -0.0005
+Gradient Alignment  Results:
+    AUROC: 0.3350
+    Member loss: -0.0023
+    Non-member loss: -0.0015
+    score gap: -0.0008
+Global Difference  Results:
+    AUROC: 0.5000
+    Member score (alignment): nan
+    Non-member score (alignment): nan
+    score gap: nan
+
+  Round 2/4
+    Loss: 0.9401  [Saved] round_2.pt
+    [Attack] Malicious Observer evaluating...
+
+[Malicious Observer Attack]
+  Attacker: site_5
+  Target: site_1
+Malicious  Results:
+    AUROC: 0.7800
+    Member loss: 0.8444
+    Non-member loss: 0.9905
+    Loss gap: 0.1461
+    tpr_at_1pct_fpr: 0.0500
+    tpr_at_5pct_fpr: 0.4500
+    attack_success_rate: 0.6750
+      → site_1: AUROC = 0.7800
+
+[Malicious Observer Attack]
+  Attacker: site_5
+  Target: site_2
+Malicious  Results:
+    AUROC: 0.7800
+    Member loss: 0.8456
+    Non-member loss: 0.9918
+    Loss gap: 0.1462
+    tpr_at_1pct_fpr: 0.0500
+    tpr_at_5pct_fpr: 0.4000
+    attack_success_rate: 0.6750
+      → site_2: AUROC = 0.7800
+
+[Malicious Observer Attack]
+  Attacker: site_5
+  Target: site_3
+Malicious  Results:
+    AUROC: 0.7800
+    Member loss: 0.8444
+    Non-member loss: 0.9907
+    Loss gap: 0.1463
+    tpr_at_1pct_fpr: 0.0500
+    tpr_at_5pct_fpr: 0.4500
+    attack_success_rate: 0.6750
+      → site_3: AUROC = 0.7800
+
+[Malicious Observer Attack]
+  Attacker: site_5
+  Target: site_4
+Malicious  Results:
+    AUROC: 0.7775
+    Member loss: 0.8448
+    Non-member loss: 0.9910
+    Loss gap: 0.1462
+    tpr_at_1pct_fpr: 0.0500
+    tpr_at_5pct_fpr: 0.4000
+    attack_success_rate: 0.6750
+      → site_4: AUROC = 0.7775
+{'site_1': {'auroc': 0.7799999999999999, 'member_mean_loss': 0.8444128602743148, 'non_member_mean_loss': 0.9905262976884842, 'loss_gap': 0.14611343741416938, 'tpr_at_1pct_fpr': 0.05, 'tpr_at_5pct_fpr': 0.45, 'attack_success_rate': 0.675}, 'site_2': {'auroc': 0.78, 'member_mean_loss': 0.8455893605947494, 'non_member_mean_loss': 0.9918170422315598, 'loss_gap': 0.14622768163681032, 'tpr_at_1pct_fpr': 0.05, 'tpr_at_5pct_fpr': 0.4, 'attack_success_rate': 0.675}, 'site_3': {'auroc': 0.7799999999999999, 'member_mean_loss': 0.8444000512361527, 'non_member_mean_loss': 0.990651187300682, 'loss_gap': 0.14625113606452933, 'tpr_at_1pct_fpr': 0.05, 'tpr_at_5pct_fpr': 0.45, 'attack_success_rate': 0.675}, 'site_4': {'auroc': 0.7775, 'member_mean_loss': 0.8447591751813889, 'non_member_mean_loss': 0.9909874707460403, 'loss_gap': 0.14622829556465144, 'tpr_at_1pct_fpr': 0.05, 'tpr_at_5pct_fpr': 0.4, 'attack_success_rate': 0.675}}
+    [Attack] Avg AUROC: 0.7794
+Gradient Alignment  Results:
+    AUROC: 0.4425
+    Member loss: -0.0026
+    Non-member loss: -0.0027
+    score gap: 0.0001
+Gradient Alignment  Results:
+    AUROC: 0.4675
+    Member loss: -0.0026
+    Non-member loss: -0.0026
+    score gap: 0.0001
+Gradient Alignment  Results:
+    AUROC: 0.3475
+    Member loss: -0.0030
+    Non-member loss: -0.0019
+    score gap: -0.0011
+Gradient Alignment  Results:
+    AUROC: 0.4475
+    Member loss: -0.0033
+    Non-member loss: -0.0022
+    score gap: -0.0012
+Gradient Alignment  Results:
+    AUROC: 0.4575
+    Member loss: -0.0025
+    Non-member loss: -0.0025
+    score gap: 0.0000
+Global Difference  Results:
+    AUROC: 0.3650
+    Member score (alignment): -0.0028
+    Non-member score (alignment): -0.0020
+    score gap: -0.0009
+
+  Round 3/4
+    Loss: 0.9306  [Saved] round_3.pt
+Gradient Alignment  Results:
+    AUROC: 0.3375
+    Member loss: -0.0030
+    Non-member loss: -0.0021
+    score gap: -0.0009
+Gradient Alignment  Results:
+    AUROC: 0.4500
+    Member loss: -0.0025
+    Non-member loss: -0.0019
+    score gap: -0.0006
+Gradient Alignment  Results:
+    AUROC: 0.5575
+    Member loss: -0.0028
+    Non-member loss: -0.0029
+    score gap: 0.0001
+Gradient Alignment  Results:
+    AUROC: 0.3625
+    Member loss: -0.0033
+    Non-member loss: -0.0024
+    score gap: -0.0009
+Gradient Alignment  Results:
+    AUROC: 0.3025
+    Member loss: -0.0027
+    Non-member loss: -0.0019
+    score gap: -0.0009
+Global Difference  Results:
+    AUROC: 0.3638
+    Member score (alignment): -0.0028
+    Non-member score (alignment): -0.0021
+    score gap: -0.0007
+
+  Round 4/4
+    Loss: 0.9220  [Saved] round_4.pt
+    [Attack] Malicious Observer evaluating...
+
+[Malicious Observer Attack]
+  Attacker: site_5
+  Target: site_1
+Malicious  Results:
+    AUROC: 0.7800
+    Member loss: 0.8257
+    Non-member loss: 0.9726
+    Loss gap: 0.1468
+    tpr_at_1pct_fpr: 0.0500
+    tpr_at_5pct_fpr: 0.4500
+    attack_success_rate: 0.6750
+      → site_1: AUROC = 0.7800
+
+[Malicious Observer Attack]
+  Attacker: site_5
+  Target: site_2
+Malicious  Results:
+    AUROC: 0.7800
+    Member loss: 0.8269
+    Non-member loss: 0.9739
+    Loss gap: 0.1470
+    tpr_at_1pct_fpr: 0.0500
+    tpr_at_5pct_fpr: 0.4500
+    attack_success_rate: 0.6750
+      → site_2: AUROC = 0.7800
+
+[Malicious Observer Attack]
+  Attacker: site_5
+  Target: site_3
+Malicious  Results:
+    AUROC: 0.7800
+    Member loss: 0.8257
+    Non-member loss: 0.9727
+    Loss gap: 0.1470
+    tpr_at_1pct_fpr: 0.0500
+    tpr_at_5pct_fpr: 0.4500
+    attack_success_rate: 0.6750
+      → site_3: AUROC = 0.7800
+
+[Malicious Observer Attack]
+  Attacker: site_5
+  Target: site_4
+Malicious  Results:
+    AUROC: 0.7800
+    Member loss: 0.8260
+    Non-member loss: 0.9731
+    Loss gap: 0.1471
+    tpr_at_1pct_fpr: 0.0500
+    tpr_at_5pct_fpr: 0.4500
+    attack_success_rate: 0.6750
+      → site_4: AUROC = 0.7800
+{'site_1': {'auroc': 0.78, 'member_mean_loss': 0.8257379055023193, 'non_member_mean_loss': 0.972575718164444, 'loss_gap': 0.1468378126621247, 'tpr_at_1pct_fpr': 0.05, 'tpr_at_5pct_fpr': 0.45, 'attack_success_rate': 0.675}, 'site_2': {'auroc': 0.78, 'member_mean_loss': 0.8268978923559189, 'non_member_mean_loss': 0.9738907158374787, 'loss_gap': 0.14699282348155973, 'tpr_at_1pct_fpr': 0.05, 'tpr_at_5pct_fpr': 0.45, 'attack_success_rate': 0.675}, 'site_3': {'auroc': 0.78, 'member_mean_loss': 0.8257463425397873, 'non_member_mean_loss': 0.9727277219295501, 'loss_gap': 0.14698137938976286, 'tpr_at_1pct_fpr': 0.05, 'tpr_at_5pct_fpr': 0.45, 'attack_success_rate': 0.675}, 'site_4': {'auroc': 0.78, 'member_mean_loss': 0.8260208070278168, 'non_member_mean_loss': 0.9730963915586471, 'loss_gap': 0.14707558453083036, 'tpr_at_1pct_fpr': 0.05, 'tpr_at_5pct_fpr': 0.45, 'attack_success_rate': 0.675}}
+    [Attack] Avg AUROC: 0.7800
+Gradient Alignment  Results:
+    AUROC: 0.5625
+    Member loss: -0.0010
+    Non-member loss: -0.0027
+    score gap: 0.0017
+Gradient Alignment  Results:
+    AUROC: 0.6450
+    Member loss: -0.0010
+    Non-member loss: -0.0030
+    score gap: 0.0019
+Gradient Alignment  Results:
+    AUROC: 0.6350
+    Member loss: -0.0008
+    Non-member loss: -0.0029
+    score gap: 0.0021
+Gradient Alignment  Results:
+    AUROC: 0.5875
+    Member loss: -0.0010
+    Non-member loss: -0.0018
+    score gap: 0.0008
+Gradient Alignment  Results:
+    AUROC: 0.7450
+    Member loss: -0.0004
+    Non-member loss: -0.0034
+    score gap: 0.0030
+Global Difference  Results:
+    AUROC: 0.5000
+    Member score (alignment): -0.0013
+    Non-member score (alignment): -0.0019
+    score gap: 0.0006
+
+✓ NONE_LOCAL Complete: AUROC=0.4828
+
+======================================================================
+Configuration: DP_LOCAL
+======================================================================
+
+[Config: dp_local] Loading...
+✓ 설정 검증 완료
+[LoRA] Applied LoRA to 56 modules (rank=8, alpha=16.0)
+
+======================================================================
+Federated Data Loading Started
+======================================================================
+
+사이트 분류:
+  Honest clients (is_member=true): 4
+  Malicious clients (is_member=false): 1
+  → 총 5개 사이트가 FL 학습에 참여
+
+
+[site_1] 데이터 로딩 중...
+  Region: EUR
+  Samples: HG00096, HG00097, HG00099, HG00100
+  샘플 HG00096: .... 49 sequences 추출 완료
+  샘플 HG00097: .... 49 sequences 추출 완료
+  샘플 HG00099: .... 49 sequences 추출 완료
+  샘플 HG00100: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_2] 데이터 로딩 중...
+  Region: AFR
+  Samples: HG01879, HG01880, HG01882, HG01883
+  샘플 HG01879: .... 49 sequences 추출 완료
+  샘플 HG01880: .... 49 sequences 추출 완료
+  샘플 HG01882: .... 49 sequences 추출 완료
+  샘플 HG01883: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_3] 데이터 로딩 중...
+  Region: AMR
+  Samples: HG00551, HG00553, HG00554, HG00637
+  샘플 HG00551: .... 49 sequences 추출 완료
+  샘플 HG00553: .... 49 sequences 추출 완료
+  샘플 HG00554: .... 49 sequences 추출 완료
+  샘플 HG00637: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_4] 데이터 로딩 중...
+  Region: EAS
+  Samples: HG00403, HG00404, HG00406, HG00407
+  샘플 HG00403: .... 49 sequences 추출 완료
+  샘플 HG00404: .... 49 sequences 추출 완료
+  샘플 HG00406: .... 49 sequences 추출 완료
+  샘플 HG00407: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_5] ⚠️  Malicious Client (is_member=False)
+  Region: SAS
+  Samples: HG01583, HG01586, HG01589, HG01593
+  ⚠️  FL 학습에 참여하지만 공격 수행 가능
+
+[site_5] 데이터 로딩 중...
+  Region: SAS
+  Samples: HG01583, HG01586, HG01589, HG01593
+  샘플 HG01583: .... 49 sequences 추출 완료
+  샘플 HG01586: .... 49 sequences 추출 완료
+  샘플 HG01589: .... 49 sequences 추출 완료
+  샘플 HG01593: ..../opt/conda/envs/py311/lib/python3.11/site-packages/numpy/_core/fromnumeric.py:3860: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/opt/conda/envs/py311/lib/python3.11/site-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "/root/gsfm/scripts/run_fl_aim3a.py", line 445, in compare_all
+    out = run_one_config_malicious(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/gsfm/scripts/run_fl_aim3a.py", line 256, in run_one_config_malicious
+    torch.save({
+  File "/opt/conda/envs/py311/lib/python3.11/site-packages/torch/serialization.py", line 966, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/py311/lib/python3.11/site-packages/torch/serialization.py", line 828, in _open_zipfile_writer
+    return container(name_or_buffer)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/envs/py311/lib/python3.11/site-packages/torch/serialization.py", line 792, in __init__
+    torch._C.PyTorchFileWriter(
+RuntimeError: Parent directory fl_mal_aim3b_checkpoints/dp_local/clients does not exist.
+ 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  로드된 총 시퀀스: 196
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → FL 학습 참여
+    Hold-out (20%): 40 sequences → 학습 안 함
+  ✓ FL 학습 참여: 156 sequences
+    → 이 client는 학습 중 공격 수행 가능!
+  공격용 Test 데이터:
+    Member test: 20 sequences (자신의 학습 데이터)
+    Non-member test: 20 sequences (Hold-out)
+    → 다른 client의 privacy 공격에 사용 가능
+  ⚠️  Malicious client는 다른 사이트의 non-member로 제공 안 함
+      (자신의 데이터로만 공격 수행)
+
+======================================================================
+Data Loading Summary
+======================================================================
+site_1:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_2:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_3:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_4:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+site_5:
+  Train: 156 sequences
+  Test (member): 20 sequences
+  Test (non-member): 20 sequences
+======================================================================
+
+  [Defense Layer 1] DP: LOCAL (noise_multiplier=0.5)
+  [Malicious Observer] Enabled for client: site_5
+
+  Round 1/4
+    Loss: 0.9495  [Saved] round_1.pt
+Gradient Alignment  Results:
+    AUROC: 0.4075
+    Member loss: 0.0000
+    Non-member loss: 0.0002
+    score gap: -0.0002
+Gradient Alignment  Results:
+    AUROC: 0.5375
+    Member loss: 0.0001
+    Non-member loss: -0.0001
+    score gap: 0.0002
+Gradient Alignment  Results:
+    AUROC: 0.5225
+    Member loss: 0.0002
+    Non-member loss: 0.0001
+    score gap: 0.0001
+Gradient Alignment  Results:
+    AUROC: 0.3950
+    Member loss: 0.0001
+    Non-member loss: 0.0003
+    score gap: -0.0002
+Gradient Alignment  Results:
+    AUROC: 0.4900
+    Member loss: 0.0005
+    Non-member loss: 0.0005
+    score gap: 0.0000
+Global Difference  Results:
+    AUROC: 0.5000
+    Member score (alignment): nan
+    Non-member score (alignment): nan
+    score gap: nan
+
+  Round 2/4
+
+✗ DP_LOCAL Failed: Parent directory fl_mal_aim3b_checkpoints/dp_local/clients does not exist.
+
+======================================================================
+Configuration: DP_CENTRAL
+======================================================================
+
+[Config: dp_central] Loading...
+✓ 설정 검증 완료
+[LoRA] Applied LoRA to 56 modules (rank=8, alpha=16.0)
+
+======================================================================
+Federated Data Loading Started
+======================================================================
+
+사이트 분류:
+  Honest clients (is_member=true): 4
+  Malicious clients (is_member=false): 1
+  → 총 5개 사이트가 FL 학습에 참여
+
+
+[site_1] 데이터 로딩 중...
+  Region: EUR
+  Samples: HG00096, HG00097, HG00099, HG00100
+  샘플 HG00096: .... 49 sequences 추출 완료
+  샘플 HG00097: .... 49 sequences 추출 완료
+  샘플 HG00099: .... 49 sequences 추출 완료
+  샘플 HG00100: .... 49 sequences 추출 완료
+  총 196 sequences 로드 완료
+  데이터 분할:
+    전체: 196 sequences
+    Train (80%): 156 sequences → 학습에 사용
+    Hold-out (20%): 40 sequences → 학습 안 함
+  최종 구성:
+    Train: 156 sequences (학습에 사용)
+    Member test: 20 sequences (Train에 포함됨 ✓)
+    Non-member test: 20 sequences (Hold-out, 학습 안 됨 ✓)
+
+[site_2] 데이터 로딩 중...
+  Region: AFR
+  Samples: HG01879, HG01880, HG01882, HG01883
+  샘플 HG01879: .... 49 sequences 추출 완료
+  샘플 HG01880: .
